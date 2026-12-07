@@ -1,5 +1,7 @@
 # Computer Vision: Sample Questions and Answers
 
+> **Historical study material:** Microsoft retired AI-900 on June 30, 2026. Questions and answers on this page may also describe retired services or outdated product behavior. See the [official AI-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900) and [current AI-901 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901); their objectives differ.
+
 > Describe features of computer vision workloads on Azure
 
 > **Note**
