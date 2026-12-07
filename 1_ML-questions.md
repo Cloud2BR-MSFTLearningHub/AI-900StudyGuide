@@ -319,7 +319,7 @@ A trained model is central to model inference, but required preprocessing and fe
 - [ ] B. Clustering `This is incorrect because clustering models group data into clusters based on similarity, not predict continuous values.`
 - [x] C. Regression `This is the correct answer because regression models predict continuous values, such as temperature.`
 
-## Q:15 Identifying Features for Predictive Modeling
+## Q15: Identifying Features for Predictive Modeling
 
 > You have a dataset that contains information about house sales in a city. You need to train a model to predict the price of a house. What should you use as a feature?
 

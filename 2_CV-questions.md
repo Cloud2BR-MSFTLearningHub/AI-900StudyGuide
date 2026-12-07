@@ -73,7 +73,7 @@
 | Step | Description | Key Considerations |
 |------|-------------|-------------------|
 | **1. Create Project** | Set up classification or detection project | Choose domain (General, Food, etc.) |
-| **2. Upload Images** | Provide training images | Minimum 15 images per class |
+| **2. Upload Images** | Provide training images | Minimums depend on project type; see [quotas](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/limits-and-quotas). |
 | **3. Tag Images** | Label objects or classify images | Consistent and accurate tagging |
 | **4. Train Model** | Build custom model | Multiple iterations for improvement |
 | **5. Evaluate Performance** | Review precision and recall | Threshold adjustment |
@@ -92,8 +92,8 @@ Select an OCR or Document Intelligence model based on the input, required struct
 | Aspect | Image Classification | Object Detection |
 |--------|---------------------|------------------|
 | **Purpose** | Categorize entire image | Find and locate specific objects |
-| **Output** | Single label per image | Multiple bounding boxes with labels |
-| **Training Data** | Images with single labels | Images with object annotations |
+| **Output** | One or multiple labels per image | Multiple bounding boxes with labels |
+| **Training Data** | Images with one or more labels | Images with object annotations |
 | **Use Cases** | Content filtering, photo organization | Security monitoring, inventory tracking |
 | **Azure Service** | Custom Vision (Classification) | Custom Vision (Object Detection) |
 
@@ -129,7 +129,7 @@ Select an OCR or Document Intelligence model based on the input, required struct
 
 | Operation | Purpose | Use Case |
 |-----------|---------|----------|
-| **Detect** | Find faces in images | People counting, demographics |
+| **Detect** | Find faces in images | Detect face locations; supported attributes vary |
 | **Verify** | Compare two faces | Identity verification |
 | **Identify** | Match face to person | Access control, photo tagging |
 | **Group** | Cluster similar faces | Photo organization |
