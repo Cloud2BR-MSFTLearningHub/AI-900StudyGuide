@@ -1,10 +1,12 @@
 # Study Guide: Azure AI Fundamentals (AI-900)
 
+> **Retired exam:** Microsoft retired AI-900 on June 30, 2026. This repository is historical study material, not preparation for an active exam. See Microsoft's [AI-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900) and the current [AI-901 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901). The AI-901 objectives differ; this repository is not an AI-901 guide.
+
 > A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case (like an app, data pipeline, or API) then builds on top of this framework, using the `same environments (Dev → Test → UAT → Prod) and CI/CD pipelines to move code safely into production.` It’s general by design, but `applied per use case.`
 
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [AI-900 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification). Read all here [Study guide for Exam AI-900: Microsoft Azure AI Fundamentals](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900)
+> These questions and answers are unofficial historical practice material. Product capabilities and recommendations may have changed; check the linked Microsoft documentation before applying them.
 
 
 > `How we move from basic coding all the way to AI agents?`
