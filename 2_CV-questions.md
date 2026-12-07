@@ -4,9 +4,11 @@
 
 > Describe features of computer vision workloads on Azure
 
+> **Service lifecycle:** LUIS and Anomaly Detector are retired. Custom Vision is planned to retire September 25, 2028; see [Microsoft's guidance](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/overview).
+
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [AI-900 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
+> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are retained for historical learning; AI-900 is no longer an active exam. For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
 
 <details markdown="1">
 <summary><b>List of References</b> (Click to expand)</summary>
@@ -81,13 +83,7 @@
 >
 > **OCR and Text Extraction:**
 
-| Feature | Computer Vision OCR | Form Recognizer |
-|---------|-------------------|-----------------|
-| **Best For** | Simple text extraction | Structured document processing |
-| **Supported Formats** | Images (JPG, PNG, BMP) | PDFs, Images, Office documents |
-| **Output** | Raw text | Structured data with key-value pairs |
-| **Languages** | 70+ languages | 70+ languages |
-| **Use Cases** | Street signs, handwritten notes | Invoices, receipts, forms |
+Select an OCR or Document Intelligence model based on the input, required structure, supported formats, language, and API version. See [Document Intelligence limits](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/service-limits).
 
 > **Tip**
 >
@@ -122,7 +118,7 @@
 |------------|---------|--------------|
 | **Prebuilt Invoice** | Process invoices | Extract vendor, amount, date |
 | **Prebuilt Receipt** | Process receipts | Extract merchant, total, items |
-| **Prebuilt Business Card** | Process business cards | Extract contact information |
+| **Prebuilt Business Card (legacy)** | Process business cards | Deprecated in Document Intelligence v4.0; see [model guidance](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/business-card). |
 | **Prebuilt ID Document** | Process ID cards/passports | Extract personal information |
 | **Custom Model** | Domain-specific forms | Train on your specific documents |
 | **Layout Model** | Extract structure | Tables, text, selection marks |
@@ -168,12 +164,7 @@
 >
 > **Azure Computer Vision Pricing Tiers:**
 
-| Tier | Features | Best For |
-|------|----------|----------|
-| **Free (F0)** | Limited transactions | Development and testing |
-| **Standard (S1)** | Full features, pay-per-use | Production workloads |
-| **Custom Vision Free** | Limited projects and images | Learning and prototyping |
-| **Custom Vision Standard** | Unlimited projects | Production custom models |
+Limits, availability, and pricing depend on service and tier; do not assume projects are unlimited. See [Custom Vision quotas](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/limits-and-quotas) and current pricing.
 
 > **Tip**
 >
@@ -227,13 +218,7 @@
 >
 > **Security and Compliance:**
 
-| Aspect | Implementation | Benefit |
-|--------|----------------|---------|
-| **API Keys** | Secure key management | Access control |
-| **VNet Integration** | Private network access | Enhanced security |
-| **Managed Identity** | Azure AD authentication | Passwordless authentication |
-| **Data Encryption** | At rest and in transit | Data protection |
-| **Compliance** | GDPR, HIPAA, SOC | Regulatory compliance |
+Protect credentials, use supported identity and network controls, and evaluate data handling and applicable obligations. Product capabilities alone do not establish compliance.
 
 ## Q1: Identifying AI Services for Sentiment Analysis
 
@@ -290,43 +275,19 @@
 
 ## Q6: Extracting Text from Images
 
-> Which service should you use to extract text from images, such as scanned documents or photos of signs?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, not for extracting text from images.`
-- [ ] B. Language Understanding `This is incorrect because Language Understanding (LUIS) is used for building natural language understanding models, not for extracting text from images.`
-- [x] C. Optical Character Recognition (OCR) `This is the correct answer because OCR is used for recognizing and extracting text from images.`
-- [ ] D. Form Recognizer `This is incorrect because Form Recognizer is used for extracting text and data from forms and documents, not for extracting text from images.`
+OCR extracts text from images. Document Intelligence (formerly Form Recognizer) also supports OCR and structured document extraction, so the former single-choice answer incorrectly ruled it out. See [Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview).
 
 ## Q7: Analyzing Speech for Keywords
 
-> Which service should you use to analyze spoken language and extract keywords from audio recordings?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, not for analyzing spoken language.`
-- [x] B. Speech to Text `This is the correct answer because Speech to Text is used for converting spoken language into text, which can then be analyzed for keywords.`
-- [ ] C. Custom Vision `This is incorrect because Custom Vision is used for image classification and object detection, not for analyzing spoken language.`
-- [ ] D. Form Recognizer `This is incorrect because Form Recognizer is used for extracting text and data from forms and documents, not for analyzing spoken language.`
+Use Speech-to-Text to transcribe audio, then use an appropriate text-analysis capability to extract key phrases. Transcription by itself does not perform key-phrase extraction.
 
 ## Q8: Detecting Anomalies in Data
 
-> Which service should you use to detect unusual patterns or anomalies in time-series data?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, not for detecting anomalies in time-series data.`
-- [ ] B. Language Understanding `This is incorrect because Language Understanding (LUIS) is used for building natural language understanding models, not for detecting anomalies in time-series data.`
-- [ ] C. Custom Vision `This is incorrect because Custom Vision is used for image classification and object detection, not for detecting anomalies in time-series data.`
-- [x] D. Anomaly Detector `This is the correct answer because Anomaly Detector is used for identifying unusual patterns or anomalies in time-series data.`
+Anomaly Detector retired October 1, 2026. Microsoft recommends evaluating [Fabric real-time anomaly detection or the open-source project](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
 
 ## Q9: Building Conversational Agents
 
-> Which service should you use to create a chatbot that can understand and respond to user queries in natural language?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, not for building conversational agents.`
-- [x] B. Language Understanding `This is the correct answer because Language Understanding (LUIS) is used for building natural language understanding models that can be integrated into chatbots.`
-- [ ] C. Custom Vision `This is incorrect because Custom Vision is used for image classification and object detection, not for building conversational agents.`
-- [ ] D. Form Recognizer `This is incorrect because Form Recognizer is used for extracting text and data from forms and documents, not for building conversational agents.`
+LUIS retired March 31, 2026. For new conversational solutions evaluate Microsoft Foundry and current service lifecycle guidance; conversational language understanding itself is scheduled to retire March 31, 2029. See [Microsoft's guidance](https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview).
 
 ## Q10: Translating Speech in Real-Time
 
@@ -340,17 +301,7 @@
 
 ## Q11: Choosing the Right Azure Cognitive Service
 
-> You are developing a solution to analyze images from grocery stores and identify various fruits and vegetables. The solution will use a custom model. Which Azure Cognitive Services service should you use?
-
-**Options:**
-- [ ] A. Form Recognizer `This is incorrect because Form Recognizer is used for extracting text and data from forms and documents, not for identifying objects in images.`
-- [ ] B. Face `This is incorrect because the Face service is used for detecting and recognizing human faces, not for identifying objects like fruits and vegetables.`
-- [ ] C. Computer Vision `This is incorrect because while Computer Vision can analyze images, it is not specifically designed for custom object identification.`
-- [x] D. Custom Vision `This is the correct answer because Custom Vision allows you to train a custom model to identify specific objects, such as fruits and vegetables, in images.`
-
-> **Tip**
->
-> Custom Model = Custom Vision
+Custom Vision historically supported custom image models, but is planned to retire September 25, 2028. Microsoft recommends evaluating alternatives such as Azure Machine Learning AutoML for custom classification and detection; see [migration guidance](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/overview). A custom model does not necessarily mean Custom Vision.
 
 ## Q12: Identifying AI Services for Document Processing
 
@@ -364,24 +315,11 @@
 
 ## Q13: Extracting Data from Business Cards
 
-> Which service should you use to automatically extract contact information such as names, phone numbers, and email addresses from scanned business cards?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, such as sentiment analysis and key phrase extraction.`
-- [ ] B. Language Understanding `This is incorrect because Language Understanding (LUIS) is used for building natural language understanding models, not for extracting structured data from scanned documents.`
-- [ ] C. Custom Vision `This is incorrect because Custom Vision is used for image classification and object detection, not for extracting structured data from scanned documents.`
-- [x] D. Form Recognizer `This is the correct answer because Form Recognizer is designed to extract contact information such as names, phone numbers, and email addresses from scanned documents like business cards.`
+The Document Intelligence business card model was deprecated starting with v4.0; earlier supported API versions differ. Verify the model/version and evaluate a suitable current extraction approach. See [business card guidance](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/business-card).
 
 ## Q14: Extracting Data from Medical Forms
 
-> Which service should you use to extract patient information such as names, dates of birth, and medical history from scanned medical forms?
-
-**Options:**
-- [ ] A. Text Analytics `This is incorrect because Text Analytics is used for analyzing unstructured text data, such as sentiment analysis and key phrase extraction.`
-- [ ] B. Language Understanding `This is incorrect because Language Understanding (LUIS) is used for building natural language understanding models, not for extracting structured data from scanned documents.`
-- [ ] C. Custom Vision `This is incorrect because Custom Vision is used for image classification and object detection, not for extracting structured data from scanned documents.`
-- [x] D. Form Recognizer `This is the correct answer because Form Recognizer is designed to extract patient information such as names, dates of birth, and medical history from scanned documents like medical forms.`
-
+Document Intelligence can extract structured data from documents, but accuracy and supported fields depend on the model, document, and version. Validate the specific workflow, protect health information, and assess applicable privacy and compliance obligations.
 
 ## Q15: Extracting Information from Scanned Documents
 
@@ -396,13 +334,7 @@
 
 ## Q16: Analyzing Images for Specific Criteria
 
-> You are organizing a photo contest where participants submit images of landscapes. The task is to ensure that only photos with at least one tree and a visible horizon are accepted. Which operation should you use to analyze the images?
-
-**Options:**
-- [ ] A. The Verify operation in the Face service `This is incorrect because the Verify operation is used to compare faces, not analyze landscape images.`
-- [ ] B. The Detect operation in the Face service `This is incorrect because the Detect operation is used to identify faces in images, not landscape features.`
-- [ ] C. The Analyze Image operation in the Computer Vision service `This is incorrect because while the Analyze Image operation provides information about the image, it is not as specific as the Describe Image operation for identifying detailed features like trees and horizons.`
-- [X] D. The Describe Image operation in the Computer Vision service `This is the correct answer because the Describe Image operation provides a detailed description of the image content, including objects like trees and horizons.`
+Image captions alone do not guarantee detection of every tree or a visible horizon. Evaluate a suitable detection or classification approach against labeled examples, define confidence thresholds, and include appropriate review.
 
 ## Q17: Identifying Computer Vision Tasks
 

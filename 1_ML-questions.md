@@ -6,7 +6,7 @@
 
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [AI-900 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
+> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are retained for historical learning; AI-900 is no longer an active exam. For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
 
 
 <details markdown="1">
@@ -124,11 +124,7 @@
 >
 > **Model Deployment Options:**
 
-| Deployment Type | Use Case | Azure Service |
-|-----------------|----------|---------------|
-| **Real-time Inference** | Interactive applications | Azure Container Instances, AKS |
-| **Batch Inference** | Bulk data processing | Azure Machine Learning Compute |
-| **Edge Deployment** | IoT and offline scenarios | Azure IoT Edge |
+For real-time inference, Microsoft recommends [managed online endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online); batch endpoints support batch inference. Choose supported options based on workload and deployment requirements.
 
 > **Tip**
 >
@@ -194,10 +190,7 @@
 >
 > **Azure ML Workspace Tiers:**
 
-| Tier | Features | Best For |
-|------|----------|----------|
-| **Basic** | Core ML capabilities | Development, learning |
-| **Enterprise** | Advanced features, Designer, AutoML UI | Production, teams |
+The historical Basic-versus-Enterprise distinction below should not be used for current decisions. Review the current [workspace documentation](https://learn.microsoft.com/en-us/azure/machine-learning/concept-workspace) and pricing for associated resources.
 
 > **Tip**
 >
@@ -255,28 +248,7 @@
 
 ## Q5: Evaluating Azure Machine Learning Designer Features
 
-> Determine whether each of the following statements about Azure Machine Learning designer is true or false.
-
-**Statements:**
-
-1. Azure Machine Learning designer offers a visual interface where you can drag and drop components to create, test, and deploy machine learning models.
-   - [x] Yes `This is correct because Azure Machine Learning designer provides a visual canvas for building, testing, and deploying models using drag-and-drop functionality.`
-   - [ ] No
-2. You can save your work as a draft pipeline in Azure Machine Learning designer to continue working on it later.
-   - [x] Yes `This is correct because you can save your progress as a pipeline draft and resume your work at a later time.`
-   - [ ] No
-3. Azure Machine Learning designer allows you to integrate custom JavaScript functions into your pipelines.
-   - [ ] Yes
-   - [x] No `This is correct because Azure Machine Learning designer does not support the inclusion of custom JavaScript functions.`
-4. Azure Machine Learning designer supports integration with Azure DevOps for continuous integration and deployment.
-   - [x] Yes `This is correct because Azure Machine Learning designer can be integrated with Azure DevOps for CI/CD pipelines.`
-   - [ ] No
-5. Automated machine learning (AutoML) capabilities are available in Azure Machine Learning designer for model training.
-   - [x] Yes `This is correct because Azure Machine Learning designer includes AutoML features to automate the model training process.`
-   - [ ] No
-6. Azure Machine Learning designer is limited to supervised learning tasks only.
-   - [ ] Yes
-   - [x] No `This is correct because Azure Machine Learning designer can be used for both supervised and unsupervised learning tasks.`
+Designer uses a visual canvas. Current Designer (v2) uses custom components; classic prebuilt components and custom v2 components are not interchangeable. AutoML is a separate capability available through supported studio or code experiences. See [Designer](https://learn.microsoft.com/en-us/azure/machine-learning/concept-designer) and [AutoML](https://learn.microsoft.com/en-us/azure/machine-learning/concept-automated-ml).
 
 ## Q6: Identifying Machine Learning Techniques
 
@@ -298,53 +270,23 @@
 
 ## Q8: Identifying Machine Learning Techniques
 
-> Predicting the likelihood that a customer will buy a product based on their browsing history is an example of _________________________.
-
-**Options:**
-- [ ] classification. `This is incorrect because classification is used to categorize data into discrete classes, not to predict continuous values.`
-- [ ] clustering. `This is incorrect because clustering is used to group similar data points together, not to predict continuous values.`
-- [x] regression.  `This is the correct answer because regression is used to predict continuous values, such as the likelihood of a customer buying a product.`
-
+Predicting the probability of a binary outcome is commonly handled by a probabilistic classification model; a numerical probability output alone does not make the problem regression.
 
 ## Q9: Deploying a Real-Time Inference Pipeline
 
-> To perform real-time inferencing using Azure Machine Learning, where must the model be deployed for others to consume it as a service?
-
-**Options:**
-- [ ] A. A local web service `This is incorrect because a local web service is not suitable for scalable, real-time inferencing in a production environment.`
-- [ ] B. Azure Container Instances `This is incorrect because Azure Container Instances are more suitable for development and testing, not for scalable, real-time inferencing.`
-- [ ] C. Azure Machine Learning compute `This is incorrect because Azure Machine Learning compute is used for training models, not for deploying real-time inference endpoints.`
-- [x] D. Azure Kubernetes Service (AKS) `This is the correct answer because AKS provides a scalable and reliable environment for deploying real-time inference pipelines as endpoints.`
+AKS is not the only option. Azure Machine Learning recommends managed online endpoints for real-time inference, and supports other deployment choices for appropriate scenarios. See [online endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online).
 
 ## Q10: Accessing Azure Machine Learning Web Services
 
-> Which two parameters are required to authenticate and access an Azure Machine Learning web service? Each correct answer presents part of the solution.
-
-**Options:**
-- [ ] A. The model name `This is incorrect because the model name is not required to access the web service.`
-- [ ] B. The training endpoint `This is incorrect because the training endpoint is used for training models, not for accessing the web service.`
-- [x] C. The authentication key `This is the correct answer because the authentication key is required to authenticate and access the web service.`
-- [x] D. The REST endpoint `This is the correct answer because the REST endpoint is the URL used to access the web service.`
+Use the endpoint's scoring URI and an authentication method supported by its configuration. Online endpoints support key, Azure Machine Learning token, or Microsoft Entra token authentication; a key is not universally required. See [online endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online).
 
 ## Q11: Publishing an Inference Pipeline
 
-> What is the purpose of publishing an inference pipeline in Azure Machine Learning?
-
-**Options:**
-- [ ] A. To train a new machine learning model `This is incorrect because publishing an inference pipeline is not related to training a new model.`
-- [ ] B. To evaluate the performance of a machine learning model `This is incorrect because publishing an inference pipeline is not related to evaluating model performance.`
-- [ ] C. To preprocess data before training a machine learning model `This is incorrect because publishing an inference pipeline is not related to data preprocessing.`
-- [x] D. To deploy a machine learning model as a web service for real-time predictions `This is the correct answer because publishing an inference pipeline deploys the model as a web service for real-time predictions.`
+An inference pipeline prepares input and applies a trained model. Deployment and endpoint type determine how clients invoke it; not every inference pipeline is a real-time web service. See [deployment guidance](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-online-endpoints).
 
 ## Q12: Components of an Inference Pipeline
 
-> Which component is essential for making predictions in an inference pipeline?
-
-**Options:**
-- [ ] A. Data preprocessing module `This is incorrect because data preprocessing is used to clean and prepare the data before training the model. While important for model training, it is not directly involved in making predictions once the model is deployed.`
-- [ ] B. Data visualization module `This is incorrect because data visualization is used to present data and model results in a visual format. It is not involved in the prediction process itself.`
-- [ ] C. Feature selection module `This is incorrect because feature selection is used to choose the most relevant features for training the model. It is part of the model training process, not the prediction process in an inference pipeline.`
-- [x] D. Trained model `This is the correct answer because the trained model is the core component that uses the input data to make predictions in an inference pipeline. Without the trained model, predictions cannot be made.`
+A trained model is central to model inference, but required preprocessing and feature selection must also be applied consistently at inference time. These steps are not limited to training.
 
 ## Q13: Evaluating Machine Learning Concepts
 
@@ -540,13 +482,7 @@ flowchart TB
 
 ## Q24: Splitting Data for Machine Learning
 
-> In a machine learning process, how should you split your data for training and evaluation to ensure effective model development?
-
-**Options:**
-- [ ] A. Use features for training and labels for evaluation. `This is incorrect because features are the input data used for training the model, while labels are the output data used for evaluation.`
-- [ ] C. Use labels for training and features for evaluation. `This is incorrect because labels are the target outputs that the model aims to predict, and features are the inputs used to train the model.`
-- [ ] B. Randomly split the data into columns for training and columns for evaluation. `This is incorrect because splitting data by columns would separate features from labels, making it impossible to train the model effectively.`
-- [x] D. Randomly split the data into rows for training and rows for evaluation. `This is the correct answer. Randomly splitting the data into rows ensures that both the training and evaluation sets are representative of the overall dataset, leading to more reliable model performance.`
+Separate training, validation, and test examples to evaluate generalization without leakage. Random row splitting can be appropriate for independent observations, but it does not guarantee representativeness and can be inappropriate for time-series or grouped data.
 
 ## Q25: Identifying Features and Labels in a Dataset
 
@@ -570,29 +506,11 @@ You have the following dataset.
 
 ## Q26: Features of Azure Machine Learning Designer
 
-> Azure Machine Learning designer allows you to create machine learning models by:
-
-**Options:**
-- [ ] A. Writing all code manually without any visual aids. Code first notebook. `This is incorrect because Azure Machine Learning designer offers a visual interface for model building.`
-- [ ] B. Manually selecting and tuning algorithms without any automation. `This is incorrect because Azure Machine Learning designer can automatically select and tune algorithms.`
-- [ ] C. Using only pre-built models without any customization. `This is incorrect because Azure Machine Learning designer allows for customization and building models from scratch.`
-- [x] D. Adding and connecting modules on a visual canvas. `This is the correct answer because Azure Machine Learning designer enables you to create models by visually adding and connecting modules.`
+Designer builds pipelines visually by connecting data, models, and components. Automated model selection and tuning are capabilities of AutoML, not a universal property of every Designer pipeline. See [Designer](https://learn.microsoft.com/en-us/azure/machine-learning/concept-designer).
 
 ## Q27: Understanding Automated Machine Learning Capabilities
 
-> Determine whether each of the following statements about automated machine learning (AutoML) is true or false.
-
-**Statements:**
-
-1. AutoML allows you to integrate custom Python scripts into the training pipeline.
-   - [ ] Yes
-   - [x] No `This is correct because AutoML supports the inclusion of custom Python scripts in the training pipeline.`
-2. AutoML enables you to build machine learning models without requiring programming skills.
-   - [x] Yes `This is correct because AutoML simplifies the process of building machine learning models, making it accessible to users without programming experience.`
-   - [ ] No
-3. AutoML provides a visual interface to connect datasets and modules interactively.
-   - [ ] Yes
-   - [x] No `This is correct because AutoML does not offer a visual interface for connecting datasets and modules; this feature is available in Azure Machine Learning designer.`
+AutoML can be used through supported no-code and code-first experiences. Custom Python integration depends on the specific task and supported workflow; the historical answer contradicted itself. See [AutoML](https://learn.microsoft.com/en-us/azure/machine-learning/concept-automated-ml).
 
 ## Q28: Identifying Machine Learning Techniques
 
@@ -614,35 +532,11 @@ You have the following dataset.
 
 ## Q30: Choosing Between Basic and Enterprise Workspaces in Azure Machine Learning
 
-> You are deciding whether to use a basic workspace or an enterprise workspace in Azure Machine Learning.
-> Which two tasks specifically require an enterprise workspace? Each correct answer presents a complete solution.
-
-**Options:**
-- [ ] A. Set up a compute instance to use as a workstation. `This is incorrect because creating a compute instance can be done in both basic and enterprise workspaces.`
-- [ ] B. Create a dataset from a comma-separated value (CSV) file. `This is incorrect because creating a dataset from a CSV file can be done in both basic and enterprise workspaces.`
-- [X] C. Utilize a graphical user interface (GUI) to run automated machine learning experiments. `This is correct because running automated machine learning experiments using a GUI requires an enterprise workspace.`
-- [X] D. Use a graphical user interface (GUI) to design and execute machine learning experiments with Azure Machine Learning designer. `This is correct because using the Azure Machine Learning designer's GUI for defining and running experiments requires an enterprise workspace.`
+The historical Basic-versus-Enterprise workspace comparison is not current deployment guidance. Review current [workspace capabilities](https://learn.microsoft.com/en-us/azure/machine-learning/concept-workspace) and the [AutoML experience](https://learn.microsoft.com/en-us/azure/machine-learning/concept-automated-ml).
 
 ## Q31: Identifying Features for Predicting Plant Growth
 
-> You need to predict the growth rate of a plant species using the following dataset.
-
-| Plant Species | Soil Type | Watering Frequency | Sunlight Exposure | Growth Rate |
-|---------------|-----------|--------------------|-------------------|-------------|
-| Fern          | Loamy     | Daily              | Partial Shade     | Fast        |
-| Cactus        | Sandy     | Weekly             | Full Sun          | Slow        |
-| Rose          | Clay      | Every Other Day    | Full Sun          | Medium      |
-| Bamboo        | Loamy     | Daily              | Full Sun          | Fast        |
-| Orchid        | Peaty     | Weekly             | Partial Shade     | Slow        |
-
-Which three fields should you use as features? Each correct answer presents a complete solution.
-
-**Options:**
-- [ ] A. Plant Species. `This is incorrect because Plant Species is not a feature used to predict growth rate; it is more of a categorical identifier.`
-- [ ] B. Growth Rate. `This is incorrect because Growth Rate is the target variable you are trying to predict, not a feature.`
-- [x] C. Soil Type. `This is correct because Soil Type is a relevant feature that can influence plant growth.`
-- [x] D. Watering Frequency. `This is correct because Watering Frequency is a relevant feature that can influence plant growth.`
-- [x] E. Sunlight Exposure. `This is correct because Sunlight Exposure is a relevant feature that can influence plant growth.`
+Growth rate is the target. Plant species, soil type, watering frequency, and sunlight exposure can all be candidate features, subject to availability, relevance, and leakage checks. A categorical feature is not automatically an unusable identifier.
 
 ## Q32: Identifying Examples of Clustering
 

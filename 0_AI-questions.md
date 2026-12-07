@@ -6,7 +6,7 @@
 
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [AI-900 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
+> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are retained for historical learning; AI-900 is no longer an active exam. For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/?practice-assessment-type=certification).
 
 <details markdown="1">
 <summary><b>List of References </b> (Click to expand)</summary>
@@ -49,7 +49,7 @@
 
 | Principle | Description | Key Implementation |
 |-----------|-------------|-------------------|
-| **Fairness** | AI systems should treat all people equally | Diverse training data, bias testing, regular audits |
+| **Fairness** | AI systems should treat people fairly | Diverse training data, bias testing, regular audits |
 | **Reliability & Safety** | AI systems should perform reliably and safely | Robust testing, error handling, fail-safe mechanisms |
 | **Privacy & Security** | AI systems should be secure and respect privacy | Data encryption, access controls, compliance |
 | **Inclusiveness** | AI systems should empower everyone | Accessibility features, universal design |
@@ -73,13 +73,7 @@
 >
 > **Azure AI Services Categories:**
 
-| Category | Services | Primary Use Cases |
-|----------|----------|-------------------|
-| **Vision** | Computer Vision, Custom Vision, Face | Image analysis, object detection, facial recognition |
-| **Speech** | Speech-to-Text, Text-to-Speech, Translation | Voice interfaces, transcription, real-time translation |
-| **Language** | Text Analytics, Translator, LUIS, QnA Maker | Text analysis, language understanding, chatbots |
-| **Decision** | Anomaly Detector, Content Moderator, Personalizer | Pattern detection, content filtering, recommendations |
-| **OpenAI** | GPT models, DALL-E, Codex | Generative AI, text generation, code completion |
+Current capabilities include [Azure Vision](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview), [Speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview), [Language](https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview), Translator, Content Safety, and [Microsoft Foundry models](https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview). LUIS, QnA Maker, and Anomaly Detector are retired; Content Moderator retires March 15, 2027.
 
 > **Tip**
 >
@@ -127,7 +121,7 @@
 | **Language Detection** | Identifying the language | Text Analytics |
 | **Named Entity Recognition** | Extracting entities (names, dates, etc.) | Text Analytics |
 | **Translation** | Converting between languages | Translator |
-| **Intent Recognition** | Understanding user intentions | LUIS |
+| **Intent Recognition** | Understanding user intentions | LUIS is retired; see [current transition guidance](https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview). |
 
 > **Tip**
 >
@@ -183,12 +177,7 @@
 >
 > **Data Privacy and Compliance:**
 
-| Regulation | Description | Key Requirements |
-|------------|-------------|------------------|
-| **GDPR** | EU data protection regulation | Consent, right to deletion, data portability |
-| **CCPA** | California consumer privacy act | Transparency, opt-out rights, data deletion |
-| **HIPAA** | Healthcare data protection | Data encryption, access controls, audit trails |
-| **SOX** | Financial data governance | Data integrity, retention policies |
+Applicable obligations and lawful bases depend on the jurisdiction, data, and use case. Consult legal and privacy specialists; encryption or a product selection alone does not establish compliance.
 
 > **Tip**
 >
@@ -533,5 +522,5 @@
 **Options:**
 - [ ] A. Use a waterfall software development methodology. `This is incorrect because the development methodology does not directly relate to responsible AI principles.`
 - [ ] B. Avoid disclosing the use of AI-based algorithms for automated decision making. `This is incorrect because transparency is a key principle of responsible AI, and disclosing the use of AI is important for building trust.`
-- [x] C. Implement a process of AI model validation as part of the software review process. `This is the correct answer because validating AI models ensures they meet ethical and performance standards.`
-- [x] D. Establish a risk governance committee that includes members of the legal team, members of the risk management team, and a privacy officer. `This is the correct answer because having a risk governance committee ensures that AI practices are monitored and comply with legal and ethical standards.`
+- [x] C. Implement a process of AI model validation as part of the software review process. `This is the correct answer because validating AI models helps assess whether they meet ethical and performance standards.`
+- [x] D. Establish a risk governance committee that includes members of the legal team, members of the risk management team, and a privacy officer. `This is the correct answer because having a risk governance committee supports oversight but does not by itself guarantee legal or ethical compliance.`
